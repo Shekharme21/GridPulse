@@ -1,0 +1,884 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1">
+
+    <title>GridPulse | Recursive Minds</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #09111d;
+            color: #e4edf7;
+            font: 16px system-ui;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 4%;
+            border-bottom: 1px solid #26364b;
+        }
+
+        h1, h2, h3, p {
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            font-size: 29px;
+            color: #5eead4;
+        }
+
+        small, .muted {
+            color: #9bafc5;
+        }
+
+        main {
+            max-width: 1450px;
+            margin: auto;
+            padding: 24px 4%;
+        }
+
+        .notice {
+            color: #f5c66a;
+            background: #302819;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .panel {
+            background: #111e30;
+            border: 1px solid #283b51;
+            border-radius: 14px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat {
+            background: #142339;
+            padding: 16px;
+            border-radius: 10px;
+        }
+
+        .stat b {
+            display: block;
+            font-size: 28px;
+            color: #5eead4;
+        }
+
+        button {
+            border: 1px solid #39516a;
+            border-radius: 8px;
+            padding: 12px 16px;
+            background: #20364b;
+            color: #fff;
+            font: inherit;
+            cursor: pointer;
+            margin: 4px 4px 4px 0;
+        }
+
+        button.primary {
+            background: #087f79;
+            border-color: #5eead4;
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 90px;
+            background: #091522;
+            color: #fff;
+            border: 1px solid #39516a;
+            border-radius: 8px;
+            padding: 12px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        .feeder {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px;
+            border-bottom: 1px solid #25364b;
+        }
+
+        .ok {
+            color: #5eead4;
+        }
+
+        .alarm {
+            color: #ffad85;
+        }
+
+        .step {
+            padding: 12px;
+            margin: 8px 0;
+            border-left: 3px solid #344a60;
+            background: #15253a;
+        }
+
+        .active {
+            border-color: #5eead4;
+        }
+
+        .done {
+            color: #9bafc5;
+        }
+
+        .log {
+            max-height: 260px;
+            overflow: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .log div {
+            padding: 9px;
+            border-bottom: 1px solid #26364b;
+        }
+
+        .wide {
+            grid-column: 1/-1;
+        }
+
+
+        /* NEW: GEMINI LIVE NAVIGATION */
+
+        .live-navigation {
+            background: #111e30;
+            padding: 14px 24px;
+            text-align: right;
+            border-bottom: 1px solid #334155;
+        }
+
+        .live-navigation a {
+            color: #5eead4;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .live-navigation a:hover {
+            color: #99f6e4;
+            text-decoration: underline;
+        }
+
+
+        @media (max-width: 850px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wide {
+                grid-column: auto;
+            }
+
+            header {
+                align-items: flex-start;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NEW: GEMINI LIVE NAVIGATION -->
+
+    <div class="live-navigation">
+
+        <a href="/live">
+
+            Open Gemini Live Voice Console →
+
+        </a>
+
+    </div>
+
+
+    <!-- APPLICATION HEADER -->
+
+    <header>
+
+        <div>
+
+            <h1>⚡ GridPulse</h1>
+
+            <small>
+                RECURSIVE MINDS / CONTROL ROOM
+            </small>
+
+        </div>
+
+        <span class="ok">
+
+            ● TRAINING SIMULATOR
+
+        </span>
+
+    </header>
+
+
+    <main>
+
+        <div class="notice">
+
+            Fictional training environment only.
+            No electrical switching or real-world
+            isolation instructions.
+
+        </div>
+
+
+        <!-- GRID METRICS -->
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <small>SUBSTATIONS</small>
+
+                <b>05</b>
+
+            </div>
+
+            <div class="stat">
+
+                <small>FEEDERS</small>
+
+                <b>08</b>
+
+            </div>
+
+            <div class="stat">
+
+                <small>DEMO ALARMS</small>
+
+                <b>01</b>
+
+            </div>
+
+        </div>
+
+
+        <div class="grid">
+
+
+            <!-- OPERATOR VOICE DECK -->
+
+            <section class="panel">
+
+                <h2>Operator voice deck</h2>
+
+                <p class="muted">
+
+                    Speak a fault report or enter it below.
+
+                </p>
+
+                <button id="mic" class="primary">
+
+                    🎙 Start microphone
+
+                </button>
+
+                <button id="sample">
+
+                    Load sample
+
+                </button>
+
+                <p id="voice"
+                   role="status"
+                   class="muted">
+
+                    Microphone idle
+
+                </p>
+
+                <textarea
+                    id="report"
+                    aria-label="Fault report"
+                    placeholder="Feeder 3 tripped, humming sound near substation B"
+                ></textarea>
+
+                <button id="analyze" class="primary">
+
+                    Analyze report
+
+                </button>
+
+                <p id="error"
+                   role="status"
+                   class="alarm"></p>
+
+                <h3>Likely section</h3>
+
+                <p id="result">
+
+                    Awaiting report
+
+                </p>
+
+                <p id="confidence"
+                   class="muted"></p>
+
+            </section>
+
+
+            <!-- SIMULATED GRID STATE -->
+
+            <section class="panel">
+
+                <h2>Simulated grid state</h2>
+
+                <div id="feeders"></div>
+
+                <h3 style="margin-top:18px">
+
+                    Alarm log
+
+                </h3>
+
+                <p class="alarm">
+
+                    DEMO 08:42 · F3 ·
+                    Fictional alarm reported
+
+                </p>
+
+                <small>
+
+                    All readings are synthetic labels,
+                    not live measurements.
+
+                </small>
+
+            </section>
+
+
+            <!-- GUIDED INCIDENT REVIEW -->
+
+            <section class="panel">
+
+                <h2>Guided incident review</h2>
+
+                <p class="muted">
+
+                    Say “done” or “next” using the mic,
+                    or use the button.
+
+                </p>
+
+                <div id="steps">
+
+                    No active incident
+
+                </div>
+
+                <button
+                    id="next"
+                    disabled
+                    class="primary"
+                >
+
+                    Done / Next
+
+                </button>
+
+                <button id="repeat" disabled>
+
+                    🔊 Repeat step
+
+                </button>
+
+            </section>
+
+
+            <!-- SHIFT HANDOVER -->
+
+            <section class="panel">
+
+                <h2>Shift handover</h2>
+
+                <p class="muted">
+
+                    Timestamped reports, analysis
+                    and acknowledgments.
+
+                </p>
+
+                <div
+                    class="log"
+                    id="log"
+                    aria-live="polite"
+                ></div>
+
+                <button id="export">
+
+                    Export log
+
+                </button>
+
+                <button id="reset">
+
+                    Reset session
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const $ = id => document.getElementById(id);
+
+        let steps = [];
+
+        let idx = 0;
+
+        let logs = [];
+
+        let busy = false;
+
+        const sample =
+            'Feeder 3 tripped, humming sound near substation B';
+
+
+        // SHIFT HANDOVER LOG
+
+        function log(t) {
+
+            logs.push(
+                new Date().toLocaleTimeString()
+                + ' · ' + t
+            );
+
+            const d = document.createElement('div');
+
+            d.textContent = logs.at(-1);
+
+            $('log').append(d);
+
+            $('log').scrollTop =
+                $('log').scrollHeight;
+        }
+
+
+        // BROWSER TEXT-TO-SPEECH
+
+        function speak(t) {
+
+            if ('speechSynthesis' in window) {
+
+                speechSynthesis.cancel();
+
+                speechSynthesis.speak(
+                    new SpeechSynthesisUtterance(t)
+                );
+            }
+        }
+
+
+        // RENDER INCIDENT REVIEW STEPS
+
+        function render() {
+
+            $('steps').replaceChildren();
+
+            steps.forEach((s, i) => {
+
+                const d =
+                    document.createElement('div');
+
+                d.className =
+                    'step ' +
+                    (
+                        i === idx
+                            ? 'active'
+                            : i < idx
+                                ? 'done'
+                                : ''
+                    );
+
+                d.textContent =
+                    (i + 1) + '. ' + s
+                    + (i < idx ? ' ✓' : '');
+
+                $('steps').append(d);
+            });
+
+            $('next').disabled =
+                $('repeat').disabled =
+                    idx >= steps.length || busy;
+        }
+
+
+        // READ CURRENT STEP
+
+        function read() {
+
+            if (idx < steps.length) {
+
+                log('Assistant: ' + steps[idx]);
+
+                speak(
+                    'Step ' + (idx + 1)
+                    + '. ' + steps[idx]
+                );
+            }
+        }
+
+
+        // ADVANCE TO NEXT REVIEW STEP
+
+        function next() {
+
+            if (busy || idx >= steps.length) {
+
+                return;
+            }
+
+            log(
+                'Operator acknowledged step '
+                + (idx + 1)
+            );
+
+            idx++;
+
+            render();
+
+            if (idx < steps.length) {
+
+                read();
+
+            } else {
+
+                log(
+                    'Training review completed; '
+                    + 'engineer review remains required.'
+                );
+
+                speak(
+                    'Training review completed. '
+                    + 'Engineer review remains required.'
+                );
+            }
+        }
+
+
+        // GEMINI FAULT ANALYSIS
+
+        async function analyze() {
+
+            const report =
+                $('report').value.trim();
+
+            if (!report || busy) {
+
+                return;
+            }
+
+            busy = true;
+
+            $('analyze').disabled = true;
+
+            $('error').textContent = '';
+
+            steps = [];
+
+            idx = 0;
+
+            render();
+
+            log('Operator: ' + report);
+
+            try {
+
+                const r = await fetch(
+                    '/api/analyze',
+                    {
+                        method: 'POST',
+
+                        headers: {
+                            'Content-Type':
+                                'application/json'
+                        },
+
+                        body: JSON.stringify({
+                            report
+                        })
+                    }
+                );
+
+                const d = await r.json();
+
+                if (!r.ok) {
+
+                    throw Error(d.error);
+                }
+
+                $('result').textContent =
+                    d.section;
+
+                $('confidence').textContent =
+                    d.confidence
+                    + ' · '
+                    + d.source
+                    + ' · not a calibrated probability';
+
+                log(
+                    'Analysis: '
+                    + d.section
+                    + ' / '
+                    + d.confidence
+                    + ' / '
+                    + d.source
+                );
+
+                steps = d.steps;
+
+                read();
+
+            } catch (e) {
+
+                $('error').textContent =
+                    e.message;
+
+                log(
+                    'Analysis error: '
+                    + e.message
+                );
+
+            } finally {
+
+                busy = false;
+
+                $('analyze').disabled = false;
+
+                render();
+            }
+        }
+
+
+        // BUTTON EVENT HANDLERS
+
+        $('sample').onclick = () =>
+            $('report').value = sample;
+
+        $('analyze').onclick = analyze;
+
+        $('next').onclick = next;
+
+        $('repeat').onclick = read;
+
+
+        // BROWSER SPEECH RECOGNITION
+
+        const Recognition =
+            window.SpeechRecognition
+            || window.webkitSpeechRecognition;
+
+
+        $('mic').onclick = () => {
+
+            if (!Recognition) {
+
+                $('voice').textContent =
+                    'Speech recognition unavailable. '
+                    + 'Type a report instead.';
+
+                return;
+            }
+
+            speechSynthesis.cancel();
+
+            const rec = new Recognition();
+
+            rec.lang = 'en-IN';
+
+            rec.onstart = () => {
+
+                $('voice').textContent =
+                    'Listening…';
+
+                $('mic').disabled = true;
+            };
+
+            rec.onend = () => {
+
+                $('mic').disabled = false;
+
+                $('voice').textContent =
+                    'Microphone idle';
+            };
+
+            rec.onerror = e => {
+
+                $('error').textContent =
+                    'Microphone: ' + e.error;
+            };
+
+            rec.onresult = e => {
+
+                const t =
+                    e.results[0][0]
+                    .transcript.trim();
+
+                if (/^(done|next)[.!]?$/i.test(t)) {
+
+                    log('Voice command: ' + t);
+
+                    next();
+
+                } else {
+
+                    $('report').value = t;
+
+                    analyze();
+                }
+            };
+
+            rec.start();
+        };
+
+
+        // EXPORT SHIFT LOG
+
+        $('export').onclick = () => {
+
+            const a =
+                document.createElement('a');
+
+            a.href = URL.createObjectURL(
+
+                new Blob(
+                    [logs.join('\n')],
+                    {
+                        type: 'text/plain'
+                    }
+                )
+            );
+
+            a.download =
+                'gridpulse-handover.txt';
+
+            a.click();
+
+            setTimeout(
+                () => URL.revokeObjectURL(a.href),
+                1000
+            );
+        };
+
+
+        // RESET CURRENT SESSION
+
+        $('reset').onclick = () => {
+
+            if (
+                !busy &&
+                confirm(
+                    'Clear this session and its log?'
+                )
+            ) {
+
+                speechSynthesis.cancel();
+
+                location.reload();
+            }
+        };
+
+
+        // LOAD SIMULATED GRID DATA
+
+        fetch('/api/grid')
+
+            .then(r => r.json())
+
+            .then(rows => rows.forEach(f => {
+
+                const d =
+                    document.createElement('div');
+
+                d.className = 'feeder';
+
+                const a =
+                    document.createElement('span');
+
+                a.textContent =
+                    'Feeder '
+                    + f.id[1]
+                    + ' · Station '
+                    + f.station;
+
+                const b =
+                    document.createElement('span');
+
+                b.className =
+                    f.status === 'Alarm'
+                        ? 'alarm'
+                        : 'ok';
+
+                b.textContent = f.reading;
+
+                d.append(a, b);
+
+                $('feeders').append(d);
+            }))
+
+            .catch(() => {
+
+                $('error').textContent =
+                    'Grid service unavailable';
+            });
+
+
+        // INITIALIZE SHIFT LOG
+
+        log('Training shift started');
+
+    </script>
+
+</body>
+
+</html>

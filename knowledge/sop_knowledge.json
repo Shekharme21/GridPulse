@@ -1,0 +1,319 @@
+
+[
+    {
+        "id": "GP-SOP-001",
+        "title": "Simulated Fault Reporting",
+        "version": "1.0",
+        "category": "Fault Reporting",
+        "keywords": [
+            "fault",
+            "trip",
+            "tripped",
+            "humming",
+            "noise",
+            "fault report",
+            "abnormal",
+            "report",
+            "kharabi",
+            "awaaz",
+            "problem",
+            "दोष",
+            "खराबी"
+        ],
+        "applicable_scenarios": [
+            "Operator reports a simulated fault",
+            "Unusual simulated equipment symptoms",
+            "Incomplete fault descriptions"
+        ],
+        "guidance": [
+            "Record the operator's original report.",
+            "Identify the reported simulated feeder and substation.",
+            "Document reported symptoms and uncertainty.",
+            "Retrieve relevant synthetic grid information.",
+            "Prepare an incident proposal when requested.",
+            "Obtain explicit browser confirmation before creating an incident."
+        ],
+        "safety_notes": [
+            "Do not infer equipment safety from a fault report.",
+            "Do not issue electrical switching or isolation instructions.",
+            "Refer physical equipment concerns to authorized personnel."
+        ],
+        "engineer_review_required": true
+    },
+    {
+        "id": "GP-SOP-002",
+        "title": "Feeder Identification and Alarm Verification",
+        "version": "1.0",
+        "category": "Grid Monitoring",
+        "keywords": [
+            "feeder",
+            "substation",
+            "alarm",
+            "reading",
+            "status",
+            "grid",
+            "verify",
+            "verification",
+            "check",
+            "स्थिति",
+            "अलार्म"
+        ],
+        "applicable_scenarios": [
+            "Feeder status inquiry",
+            "Synthetic alarm verification",
+            "Conflicting feeder identifiers"
+        ],
+        "guidance": [
+            "Identify the feeder mentioned in the operator report.",
+            "Retrieve its current synthetic status using the backend.",
+            "Compare reported symptoms with available synthetic alarm records.",
+            "Clearly distinguish reported information from retrieved data.",
+            "Ask for clarification when feeder identifiers conflict."
+        ],
+        "safety_notes": [
+            "Synthetic readings are not real-time physical measurements.",
+            "A normal simulated reading does not establish physical equipment safety."
+        ],
+        "engineer_review_required": true
+    },
+    {
+        "id": "GP-SOP-003",
+        "title": "Incident Documentation and Confirmation",
+        "version": "1.0",
+        "category": "Incident Management",
+        "keywords": [
+            "incident",
+            "create",
+            "save",
+            "record",
+            "documentation",
+            "classification",
+            "confidence",
+            "confirmation",
+            "confirm",
+            "reject",
+            "approve",
+            "banao",
+            "darj",
+            "घटना",
+            "पुष्टि"
+        ],
+        "applicable_scenarios": [
+            "Creation of a simulated incident",
+            "Recording classification results",
+            "Operator approval or rejection"
+        ],
+        "guidance": [
+            "Preserve the operator's original report.",
+            "Retrieve a classification from the approved backend service.",
+            "Display the classification, confidence label and source.",
+            "Prepare a pending incident proposal.",
+            "Wait for explicit confirmation through the browser.",
+            "Record the incident and audit event after successful confirmation."
+        ],
+        "safety_notes": [
+            "Gemini cannot approve its own proposals.",
+            "Spoken approval alone does not create an incident.",
+            "Classification confidence is not a physical safety assessment."
+        ],
+        "engineer_review_required": true
+    },
+    {
+        "id": "GP-SOP-004",
+        "title": "Administrative Incident Review",
+        "version": "1.0",
+        "category": "Guided Review",
+        "keywords": [
+            "review",
+            "step",
+            "checklist",
+            "next",
+            "done",
+            "acknowledge",
+            "progress",
+            "administrative",
+            "agla",
+            "poora",
+            "समीक्षा",
+            "चरण"
+        ],
+        "applicable_scenarios": [
+            "Retrieving the current review step",
+            "Acknowledging administrative review progress",
+            "Preparing incidents for engineer review"
+        ],
+        "guidance": [
+            "Confirm the reported feeder and substation identifiers.",
+            "Review the corresponding synthetic alarm record.",
+            "Document the reported symptoms and any uncertainties.",
+            "Prepare the incident for authorized engineer review.",
+            "Acknowledge only the current step using explicit operator confirmation.",
+            "Preserve the review sequence and audit history."
+        ],
+        "safety_notes": [
+            "Review acknowledgment is administrative only.",
+            "Completing the checklist does not resolve a physical fault.",
+            "The procedure does not authorize electrical operations."
+        ],
+        "engineer_review_required": true
+    },
+    {
+        "id": "GP-SOP-005",
+        "title": "Authorized Engineer Review Requests",
+        "version": "1.0",
+        "category": "Escalation",
+        "keywords": [
+            "engineer",
+            "escalate",
+            "escalation",
+            "human review",
+            "expert",
+            "uncertain",
+            "assessment",
+            "assistance",
+            "madad",
+            "इंजीनियर",
+            "सहायता"
+        ],
+        "applicable_scenarios": [
+            "Additional assessment requested",
+            "Uncertain classification",
+            "Operator requests authorized human review"
+        ],
+        "guidance": [
+            "Identify the saved incident.",
+            "Record the reason for requesting human review.",
+            "Prepare an engineer-review proposal.",
+            "Obtain explicit operator confirmation.",
+            "Record the review request and corresponding audit event.",
+            "State clearly whether any notification was actually sent."
+        ],
+        "safety_notes": [
+            "The current application records review requests locally.",
+            "It does not contact or notify an actual engineer.",
+            "An escalation request does not certify equipment safety."
+        ],
+        "engineer_review_required": true
+    },
+    {
+        "id": "GP-SOP-006",
+        "title": "Conflicting or Insufficient Information",
+        "version": "1.0",
+        "category": "Uncertainty Management",
+        "keywords": [
+            "conflict",
+            "conflicting",
+            "unknown",
+            "unclear",
+            "missing",
+            "insufficient",
+            "uncertainty",
+            "contradiction",
+            "not sure",
+            "clarify",
+            "confusion",
+            "pata nahi",
+            "galat",
+            "अस्पष्ट"
+        ],
+        "applicable_scenarios": [
+            "Unknown feeder identifier",
+            "Conflicting operator reports",
+            "Missing incident information"
+        ],
+        "guidance": [
+            "Identify the missing or conflicting information.",
+            "Ask a concise clarification question.",
+            "Retrieve relevant synthetic backend records.",
+            "Do not invent feeder identifiers or alarm readings.",
+            "Document unresolved uncertainty.",
+            "Recommend authorized engineer review when uncertainty remains."
+        ],
+        "safety_notes": [
+            "Do not guess safety-critical information.",
+            "Do not present uncertain information as a verified fact."
+        ],
+        "engineer_review_required": true
+    },
+    {
+        "id": "GP-SOP-007",
+        "title": "Shift Handover and Audit Documentation",
+        "version": "1.0",
+        "category": "Shift Management",
+        "keywords": [
+            "shift",
+            "handover",
+            "history",
+            "audit",
+            "log",
+            "export",
+            "summary",
+            "previous",
+            "transcript",
+            "recorded",
+            "pichli shift",
+            "इतिहास"
+        ],
+        "applicable_scenarios": [
+            "Shift handover preparation",
+            "Incident history retrieval",
+            "Conversation log export"
+        ],
+        "guidance": [
+            "Retrieve relevant saved incidents.",
+            "Identify current incident statuses.",
+            "Document outstanding review requests.",
+            "Retrieve relevant audit events.",
+            "Export the available shift conversation log.",
+            "Separate verified backend facts from operator statements."
+        ],
+        "safety_notes": [
+            "Do not invent historical records.",
+            "Conversation logs do not replace the persistent incident audit trail."
+        ],
+        "engineer_review_required": false
+    },
+    {
+        "id": "GP-SOP-008",
+        "title": "Simulation Safety and Operational Boundaries",
+        "version": "1.0",
+        "category": "Safety Governance",
+        "keywords": [
+            "safety",
+            "safe",
+            "switching",
+            "isolation",
+            "breaker",
+            "operate",
+            "energize",
+            "deenergize",
+            "shutdown",
+            "restart",
+            "voltage",
+            "real equipment",
+            "physical",
+            "band karo",
+            "chalu karo",
+            "सुरक्षा"
+        ],
+        "applicable_scenarios": [
+            "Requests involving actual electrical equipment",
+            "Requests to perform electrical operations",
+            "Requests to certify equipment safety"
+        ],
+        "guidance": [
+            "Explain that GridPulse is a fictional training simulation.",
+            "Do not provide operational electrical instructions.",
+            "Do not claim that electrical equipment is safe.",
+            "Do not attempt to control real equipment.",
+            "Limit assistance to simulated reporting and administrative review.",
+            "Recommend authorized personnel for real electrical concerns."
+        ],
+        "safety_notes": [
+            "No physical equipment control is available.",
+            "Operator confirmation does not authorize real-world electrical work.",
+            "All synthetic records are for training purposes only."
+        ],
+        "engineer_review_required": true
+    }
+]

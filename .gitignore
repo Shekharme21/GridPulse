@@ -1,0 +1,80 @@
+
+# ==========================================
+# GridPulse - Team Recursive Minds
+# Git Ignore Configuration
+# ==========================================
+
+# Local environment and API credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Local incident database
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Generated audio and video
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.m4a
+
+# Python and testing cache
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+.coverage
+coverage.xml
+htmlcov/
+
+# Generated analytics and shift reports
+GridPulse-Shift-Handover*.txt
+GridPulse-Session-Report*.json
+evaluation/evaluation_report.json
+*.log
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Backup and temporary files
+requirements.previous.txt
+*.bak
+*.tmp
+*.zip
+
+# Build artifacts
+build/
+dist/
+node_modules/
+*.egg-info/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Unused Docker configuration
+Dockerfile
+.dockerignore
+compose.yaml
+docker-compose.yml
+
+# Temporary Gemini Live connection test
+/test_live_connection.py

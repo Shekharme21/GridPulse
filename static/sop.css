@@ -1,0 +1,239 @@
+
+/* GridPulse SOP Knowledge Grounding */
+
+
+.sop-panel {
+
+    grid-column: 1 / -1;
+
+    min-width: 0;
+}
+
+
+.sop-toolbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 15px 0;
+}
+
+
+.sop-status {
+
+    font-size: 12px;
+
+    color: #94a3b8;
+
+    border: 1px solid #334155;
+
+    border-radius: 6px;
+
+    padding: 7px 10px;
+}
+
+
+.sop-grounded {
+
+    color: #4ade80;
+
+    border-color: #166534;
+}
+
+
+.sop-failed {
+
+    color: #fbbf24;
+
+    border-color: #92400e;
+}
+
+
+.sop-query-box {
+
+    background: #111827;
+
+    border: 1px solid #334155;
+
+    border-radius: 9px;
+
+    padding: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+
+#sopQuery {
+
+    margin-top: 8px;
+
+    color: #e2e8f0;
+}
+
+
+#sopResults {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(
+            auto-fit,
+            minmax(min(100%, 300px), 1fr)
+        );
+
+    gap: 15px;
+
+    margin-top: 18px;
+}
+
+
+.sop-document {
+
+    min-width: 0;
+
+    background: rgba(15, 23, 42, 0.65);
+
+    border: 1px solid #334155;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    overflow-wrap: anywhere;
+}
+
+
+.sop-document-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 14px;
+}
+
+
+.sop-id {
+
+    color: #5eead4;
+
+    font-size: 13px;
+}
+
+
+.sop-document h3 {
+
+    font-size: 17px;
+
+    line-height: 1.5;
+
+    margin: 8px 0;
+}
+
+
+.sop-document p {
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+.sop-list-title {
+
+    color: #5eead4;
+
+    margin: 18px 0 10px;
+
+    font-size: 14px;
+}
+
+
+.sop-guidance {
+
+    padding-left: 20px;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+.sop-guidance li {
+
+    margin-bottom: 8px;
+}
+
+
+.sop-keywords {
+
+    color: #93c5fd;
+
+    background: rgba(59, 130, 246, 0.08);
+
+    padding: 10px;
+
+    border-radius: 6px;
+}
+
+
+.sop-safety {
+
+    background: rgba(217, 119, 6, 0.08);
+
+    border-left: 3px solid #d97706;
+
+    border-radius: 5px;
+
+    margin: 15px 0;
+
+    padding: 12px;
+
+    color: #fbbf24;
+}
+
+
+.sop-safety .sop-list-title {
+
+    color: #fbbf24;
+
+    margin-top: 0;
+}
+
+
+.sop-review-required {
+
+    color: #fbbf24;
+
+    font-weight: 600;
+}
+
+
+@media (max-width: 700px) {
+
+    #sopResults {
+
+        grid-template-columns: 1fr;
+    }
+
+    .sop-toolbar {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+}

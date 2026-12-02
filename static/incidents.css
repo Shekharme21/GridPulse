@@ -1,0 +1,462 @@
+
+/* GridPulse Incident Management */
+
+/* Full-width dashboard panels */
+
+.agent-panel,
+.incident-panel,
+.audit-panel {
+
+    grid-column: 1 / -1;
+
+    min-width: 0;
+}
+
+
+/* Agent activity */
+
+#toolActivity {
+
+    max-height: 340px;
+
+    overflow-y: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+
+.tool-entry {
+
+    background: rgba(15, 23, 42, 0.65);
+
+    border: 1px solid #334155;
+
+    border-radius: 10px;
+
+    padding: 14px;
+
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+
+    gap: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+
+.tool-entry details {
+
+    grid-column: 1 / -1;
+
+    font-size: 13px;
+}
+
+
+.tool-entry summary {
+
+    cursor: pointer;
+
+    color: #94a3b8;
+}
+
+
+.tool-entry pre {
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    max-height: 250px;
+
+    overflow-y: auto;
+
+    font-size: 12px;
+
+    padding: 10px;
+
+    background: #0b1220;
+
+    border-radius: 6px;
+}
+
+
+.tool-counter {
+
+    background: #123b42;
+
+    color: #5eead4;
+
+    border-radius: 20px;
+
+    padding: 5px 12px;
+
+    font-size: 13px;
+}
+
+
+.tool-success {
+
+    color: #4ade80;
+
+    font-size: 12px;
+}
+
+
+.tool-failed {
+
+    color: #f87171;
+
+    font-size: 12px;
+}
+
+
+.tool-requested {
+
+    color: #60a5fa;
+
+    font-size: 12px;
+}
+
+
+/* Incident dashboard */
+
+.incident-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    margin-top: 18px;
+}
+
+
+.incident-card {
+
+    border: 1px solid #334155;
+
+    background: rgba(15, 23, 42, 0.45);
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+.incident-card h3 {
+
+    margin: 0 0 14px;
+
+    color: #5eead4;
+}
+
+
+.incident-card p {
+
+    line-height: 1.6;
+
+    margin: 10px 0;
+}
+
+
+#proposalDetails {
+
+    min-height: 65px;
+
+    padding: 12px 0;
+}
+
+
+.incident-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-top: 15px;
+}
+
+
+.incident-actions button {
+
+    flex: 1;
+
+    min-width: 120px;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.incident-actions button:disabled {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+
+.confirm-button {
+
+    background: #087f79;
+
+    color: white;
+
+    border: 1px solid #14b8a6;
+}
+
+
+.reject-button {
+
+    background: transparent;
+
+    color: #fca5a5;
+
+    border: 1px solid #7f1d1d;
+}
+
+
+.incident-warning {
+
+    color: #fbbf24;
+
+    background: rgba(217, 119, 6, 0.08);
+
+    border-left: 3px solid #d97706;
+
+    padding: 12px;
+
+    border-radius: 4px;
+}
+
+
+.incident-success {
+
+    color: #4ade80;
+}
+
+
+.incident-error {
+
+    color: #f87171;
+}
+
+
+#incidentMessage {
+
+    margin-top: 12px;
+
+    font-size: 14px;
+}
+
+
+/* Saved incidents */
+
+#savedIncidents {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    max-height: 320px;
+
+    overflow-y: auto;
+
+    margin-top: 12px;
+}
+
+
+.saved-incident {
+
+    width: 100%;
+
+    text-align: left;
+
+    padding: 14px;
+
+    border: 1px solid #334155;
+
+    border-radius: 9px;
+
+    background: #111827;
+
+    color: #e2e8f0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    cursor: pointer;
+
+    overflow-wrap: anywhere;
+}
+
+
+.saved-incident.selected {
+
+    border-color: #2dd4bf;
+
+    background: #102f32;
+}
+
+
+.saved-incident small {
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+.incident-status {
+
+    color: #fbbf24;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* Review checklist */
+
+#incidentReview {
+
+    margin-top: 14px;
+}
+
+
+#incidentReview progress {
+
+    width: 100%;
+
+    height: 12px;
+
+    accent-color: #2dd4bf;
+
+    margin: 10px 0;
+}
+
+
+.review-step {
+
+    padding: 12px;
+
+    margin-top: 8px;
+
+    border-radius: 8px;
+
+    background: rgba(148, 163, 184, 0.05);
+
+    border: 1px solid #334155;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+.current-step {
+
+    border-color: #2dd4bf;
+
+    color: #5eead4;
+}
+
+
+.completed-step {
+
+    color: #4ade80;
+}
+
+
+/* Incident audit history */
+
+#incidentHistory {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    max-height: 340px;
+
+    overflow-y: auto;
+}
+
+
+.audit-event {
+
+    padding: 12px 15px;
+
+    border-left: 3px solid #14b8a6;
+
+    border-radius: 5px;
+
+    background: rgba(15, 23, 42, 0.5);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.audit-event strong {
+
+    color: #5eead4;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+
+.audit-event small {
+
+    color: #94a3b8;
+}
+
+
+@media (max-width: 800px) {
+
+    .incident-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .incident-actions {
+
+        flex-direction: column;
+    }
+
+    .tool-entry {
+
+        grid-template-columns: 1fr;
+    }
+}

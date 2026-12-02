@@ -1,0 +1,1114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GridPulse | Gemini Live Console</title>
+
+    <link rel="stylesheet" href="/static/live.css">
+
+    <link rel="stylesheet" href="/static/incidents.css">
+
+    <link rel="stylesheet" href="/static/sop.css">
+
+    <link rel="stylesheet" href="/static/analytics.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="logo">&#9889;</div>
+
+            <div>
+
+                <h1>GridPulse</h1>
+
+                <p>
+                    Recursive Minds &middot; Live Voice Console
+                </p>
+
+            </div>
+
+        </div>
+
+        <span class="simulation">
+            SIMULATION MODE
+        </span>
+
+    </header>
+
+
+    <main>
+
+        <nav class="navigation">
+
+            <a href="/">
+                Original Dashboard
+            </a>
+
+            <a class="active-link" href="/live">
+                Gemini Live Console
+            </a>
+
+        </nav>
+
+
+        <!-- =====================================
+             GRID AND CONNECTION METRICS
+             ===================================== -->
+
+        <section class="metrics">
+
+            <div class="metric">
+
+                <span>Substations</span>
+
+                <strong>05</strong>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Feeders</span>
+
+                <strong>08</strong>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Live Connection</span>
+
+                <strong id="connectionStatus">
+                    Offline
+                </strong>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Connection Time</span>
+
+                <strong id="connectionTime">
+                    &mdash;
+                </strong>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Interruptions</span>
+
+                <strong id="interruptCount">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="metric">
+
+                <span>Saved Incidents</span>
+
+                <strong id="incidentCount">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <div class="dashboard">
+
+
+            <!-- =====================================
+                 NEW: SESSION INTELLIGENCE
+                 ===================================== -->
+
+            <section class="panel analytics-panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Session Intelligence
+                    </h2>
+
+                    <span class="tool-counter">
+
+                        Live Analytics
+
+                    </span>
+
+                </div>
+
+                <p class="muted">
+
+                    Actual agent execution metrics,
+                    SOP retrieval statistics and
+                    operator decision tracking.
+
+                </p>
+
+
+                <div class="analytics-metrics">
+
+
+                    <div class="analytics-metric">
+
+                        <span>Tool Executions</span>
+
+                        <strong id="analyticsToolCount">
+                            0
+                        </strong>
+
+                        <small>
+                            Completed backend tool results
+                        </small>
+
+                    </div>
+
+
+                    <div class="analytics-metric">
+
+                        <span>Tool Success Rate</span>
+
+                        <strong id="analyticsSuccessRate">
+                            &mdash;
+                        </strong>
+
+                        <small>
+                            Backend execution success
+                        </small>
+
+                    </div>
+
+
+                    <div class="analytics-metric">
+
+                        <span>Average Tool Latency</span>
+
+                        <strong id="analyticsAvgLatency">
+                            &mdash;
+                        </strong>
+
+                        <small>
+                            Backend execution time
+                        </small>
+
+                    </div>
+
+
+                    <div class="analytics-metric">
+
+                        <span>SOP Documents Retrieved</span>
+
+                        <strong id="analyticsSopDocuments">
+                            0
+                        </strong>
+
+                        <small>
+                            Full document retrievals
+                        </small>
+
+                    </div>
+
+
+                    <div class="analytics-metric">
+
+                        <span>Approved Voice Proposals</span>
+
+                        <strong
+                            id="analyticsApproved"
+                            class="analytics-success-text"
+                        >
+                            0
+                        </strong>
+
+                        <small>
+                            Explicit browser decisions
+                        </small>
+
+                    </div>
+
+
+                    <div class="analytics-metric">
+
+                        <span>Session Duration</span>
+
+                        <strong id="analyticsDuration">
+                            00:00:00
+                        </strong>
+
+                        <small>
+                            Connected session duration
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <details style="margin-top: 20px;">
+
+                    <summary style="cursor: pointer;">
+
+                        View Detailed Analytics
+
+                    </summary>
+
+
+                    <div class="analytics-sections">
+
+
+                        <!-- Agent Tool Breakdown -->
+
+                        <div class="analytics-card">
+
+                            <h3>
+                                Agent Tool Breakdown
+                            </h3>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Grid Monitoring</span>
+
+                                <strong id="analyticsCategory-grid">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill"
+                                    id="analyticsBar-grid"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Incident Management</span>
+
+                                <strong id="analyticsCategory-incident">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill analytics-blue"
+                                    id="analyticsBar-incident"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>SOP Grounding</span>
+
+                                <strong id="analyticsCategory-sop">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill analytics-purple"
+                                    id="analyticsBar-sop"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Other Tools</span>
+
+                                <strong id="analyticsCategory-other">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill analytics-neutral"
+                                    id="analyticsBar-other"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Successful Tools</span>
+
+                                <strong
+                                    id="analyticsSuccessful"
+                                    class="analytics-success-text"
+                                >
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Failed or Rejected Tools</span>
+
+                                <strong
+                                    id="analyticsFailed"
+                                    class="analytics-danger-text"
+                                >
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Saved Incident Statistics -->
+
+                        <div class="analytics-card">
+
+                            <h3>
+                                Saved Incident Statistics
+                            </h3>
+
+                            <p
+                                id="analyticsIncidentStatus"
+                                class="muted"
+                            >
+                                Loading incident statistics...
+                            </p>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Total Records in Sample</span>
+
+                                <strong id="analyticsIncidentsTotal">
+                                    &mdash;
+                                </strong>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Under Review</span>
+
+                                <strong id="analyticsIncidentsUnderReview">
+                                    &mdash;
+                                </strong>
+
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill analytics-orange"
+                                    id="analyticsIncidentBarUnderReview"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Review Acknowledged</span>
+
+                                <strong id="analyticsIncidentsAcknowledged">
+                                    &mdash;
+                                </strong>
+
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill analytics-green"
+                                    id="analyticsIncidentBarAcknowledged"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Engineer Review Required</span>
+
+                                <strong id="analyticsIncidentsEngineerReview">
+                                    &mdash;
+                                </strong>
+
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill analytics-red"
+                                    id="analyticsIncidentBarEngineerReview"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Other Statuses</span>
+
+                                <strong id="analyticsIncidentsOther">
+                                    &mdash;
+                                </strong>
+
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill analytics-neutral"
+                                    id="analyticsIncidentBarOther"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-sections">
+
+
+                        <!-- Grounding and Operator Decisions -->
+
+                        <div class="analytics-card">
+
+                            <h3>
+                                Grounding &amp; Operator Decisions
+                            </h3>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>SOP Tool Requests</span>
+
+                                <strong id="analyticsSopRequests">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Unique SOP References</span>
+
+                                <strong id="analyticsUniqueSops">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Rejected Voice Proposals</span>
+
+                                <strong id="analyticsRejected">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Failed Decisions</span>
+
+                                <strong id="analyticsFailedDecisions">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="analytics-stat-row">
+
+                                <span>Native Interruptions</span>
+
+                                <strong id="analyticsInterruptions">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <p class="muted">
+
+                                Decision counts cover Live agent
+                                proposals, not direct REST actions.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Individual Tool Performance -->
+
+                        <div class="analytics-card">
+
+                            <h3>
+                                Individual Tool Performance
+                            </h3>
+
+                            <div id="analyticsToolPerformance">
+
+                                No tool results recorded yet.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+
+                <div class="analytics-toolbar">
+
+                    <button id="refreshAnalytics">
+
+                        Refresh Statistics
+
+                    </button>
+
+                    <button id="exportAnalytics">
+
+                        Export Session Report
+
+                    </button>
+
+                </div>
+
+                <p class="muted" style="margin-top: 12px;">
+
+                    Session metrics reset on a new Live connection.
+                    Saved incident statistics cover the latest
+                    50 persistent incident records.
+                    Tool execution success is not a measurement
+                    of AI accuracy or electrical safety.
+
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 EXISTING VOICE CONSOLE
+                 ===================================== -->
+
+            <section class="panel voice-panel">
+
+                <h2>Operator Voice Deck</h2>
+
+                <p id="modelName">
+                    Gemini Live disconnected
+                </p>
+
+                <button
+                    id="connectButton"
+                    class="mic-button"
+                >
+                    &#127897;<br>
+                    Connect Mic
+                </button>
+
+                <div
+                    id="waveform"
+                    class="waveform"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <h3 id="voiceStatus">
+                    Ready to connect
+                </h3>
+
+                <p class="muted">
+                    English / Hinglish &middot; Native Barge-in
+                </p>
+
+                <button
+                    id="disconnectButton"
+                    class="danger-button"
+                    disabled
+                >
+                    End Session
+                </button>
+
+                <div class="text-input">
+
+                    <input
+                        id="textMessage"
+                        placeholder="Optional typed message"
+                        maxlength="2000"
+                    >
+
+                    <button
+                        id="sendButton"
+                        disabled
+                    >
+                        Send
+                    </button>
+
+                </div>
+
+                <p
+                    id="errorMessage"
+                    role="alert"
+                ></p>
+
+            </section>
+
+
+            <!-- =====================================
+                 EXISTING GRID MONITORING
+                 ===================================== -->
+
+            <section class="panel">
+
+                <h2>Simulated Grid State</h2>
+
+                <p class="muted">
+                    Synthetic feeder readings
+                </p>
+
+                <div id="gridList">
+
+                    Loading grid data...
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 EXISTING CONVERSATION LOG
+                 ===================================== -->
+
+            <section class="panel transcript-panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Live Conversation &amp; Shift Log
+                    </h2>
+
+                    <button id="exportButton">
+                        Export Shift Log
+                    </button>
+
+                </div>
+
+                <div
+                    id="transcript"
+                    aria-live="polite"
+                >
+
+                    <p class="muted">
+
+                        Your conversation will appear here.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 AGENT ACTIVITY
+                 ===================================== -->
+
+            <section class="panel agent-panel">
+
+                <div class="panel-header">
+
+                    <h2>Agent Activity</h2>
+
+                    <span class="tool-counter">
+
+                        Calls:
+
+                        <strong id="toolCount">
+                            0
+                        </strong>
+
+                    </span>
+
+                </div>
+
+                <p class="muted">
+
+                    Actual Gemini function calls and
+                    deterministic backend results.
+
+                </p>
+
+                <div
+                    id="toolActivity"
+                    data-empty="true"
+                    aria-live="polite"
+                >
+
+                    No tools executed yet.
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 SOP KNOWLEDGE GROUNDING
+                 ===================================== -->
+
+            <section class="panel sop-panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        SOP Knowledge Grounding
+                    </h2>
+
+                    <span class="tool-counter">
+
+                        Retrievals:
+
+                        <strong id="sopCount">
+                            0
+                        </strong>
+
+                    </span>
+
+                </div>
+
+                <p class="muted">
+
+                    Retrieved fictional training
+                    procedures, source references
+                    and safety boundaries.
+
+                </p>
+
+
+                <div class="sop-toolbar">
+
+                    <span
+                        id="sopStatus"
+                        class="sop-status"
+                        aria-live="polite"
+                    >
+
+                        Awaiting SOP retrieval
+
+                    </span>
+
+                    <button id="browseSops">
+
+                        Browse SOP Library
+
+                    </button>
+
+                </div>
+
+
+                <div class="sop-query-box">
+
+                    <strong>
+
+                        Latest SOP Query
+
+                    </strong>
+
+                    <p id="sopQuery">
+
+                        No SOP query submitted yet.
+
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="sopResults"
+                    aria-live="polite"
+                >
+
+                    Retrieved procedure references
+                    will appear here.
+
+                </div>
+
+
+                <p class="incident-warning">
+
+                    All documents are fictional training
+                    SOPs. They do not authorize electrical
+                    operations or verify physical
+                    equipment safety.
+
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 INCIDENT MANAGEMENT
+                 ===================================== -->
+
+            <section class="panel incident-panel">
+
+                <div class="panel-header">
+
+                    <h2>Incident Management</h2>
+
+                    <button id="refreshIncidents">
+                        Refresh Incidents
+                    </button>
+
+                </div>
+
+                <p class="muted">
+
+                    AI-assisted reporting,
+                    explicit operator confirmation
+                    and persistent incident tracking.
+
+                </p>
+
+
+                <div class="incident-grid">
+
+
+                    <!-- Pending Operator Decision -->
+
+                    <div class="incident-card">
+
+                        <h3>
+
+                            Pending Operator Decision
+
+                        </h3>
+
+                        <div
+                            id="proposalDetails"
+                            aria-live="polite"
+                        >
+
+                            No pending operator decision.
+
+                        </div>
+
+                        <div class="incident-actions">
+
+                            <button
+                                id="approveIncident"
+                                class="confirm-button"
+                                disabled
+                            >
+
+                                Confirm
+
+                            </button>
+
+                            <button
+                                id="rejectIncident"
+                                class="reject-button"
+                                disabled
+                            >
+
+                                Reject
+
+                            </button>
+
+                        </div>
+
+                        <p
+                            id="incidentMessage"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+
+
+                    <!-- Saved Incident Records -->
+
+                    <div class="incident-card">
+
+                        <h3>Saved Incidents</h3>
+
+                        <p class="muted">
+
+                            Select an incident to
+                            review its details.
+
+                        </p>
+
+                        <div id="savedIncidents">
+
+                            Loading incidents...
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="incident-grid">
+
+
+                    <!-- Administrative Review -->
+
+                    <div class="incident-card">
+
+                        <h3>Incident Review Progress</h3>
+
+                        <div id="incidentReview">
+
+                            Select an incident.
+
+                        </div>
+
+                        <div class="incident-actions">
+
+                            <button
+                                id="acknowledgeIncident"
+                                class="confirm-button"
+                                disabled
+                            >
+
+                                Acknowledge Current Step
+
+                            </button>
+
+                            <button
+                                id="escalateIncident"
+                                class="reject-button"
+                                disabled
+                            >
+
+                                Request Engineer Review
+
+                            </button>
+
+                        </div>
+
+                        <p class="incident-warning">
+
+                            Administrative training review
+                            only. Equipment safety is not
+                            verified.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- Incident Audit History -->
+
+                    <div class="incident-card">
+
+                        <h3>Incident Audit History</h3>
+
+                        <div id="incidentHistory">
+
+                            No incident selected.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+         ===================================== -->
+
+    <footer>
+
+        <p>
+
+            Gemini talks. Hard rules decide.
+
+        </p>
+
+        <small>
+
+            Fictional training simulation.
+            No connection to real electrical equipment.
+
+        </small>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT DEPENDENCIES
+         Maintain this loading order
+         ===================================== -->
+
+    <script src="/static/live.js"></script>
+
+    <script src="/static/incidents.js"></script>
+
+    <script src="/static/sop.js"></script>
+
+    <script src="/static/analytics.js"></script>
+
+</body>
+
+</html>
