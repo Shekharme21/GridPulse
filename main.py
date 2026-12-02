@@ -10,6 +10,11 @@ from server import GRID, analyze
 from live_service import handle_live_session
 from routes.incident_routes import create_incident_router
 
+from services.deployment_security import (
+    DeploymentSecurityMiddleware,
+    is_allowed_origin
+)
+
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -18,6 +23,13 @@ app = FastAPI(
     title="GridPulse API",
     description="Voice co-pilot for a simulated power grid",
     version="3.2.2"
+)
+
+
+# Deployment Security Middleware
+
+app.add_middleware(
+    DeploymentSecurityMiddleware
 )
 
 
@@ -63,6 +75,14 @@ def live_page():
     return FileResponse(
         BASE_DIR / "live.html"
     )
+
+
+# Lightweight Deployment Health Check
+
+@app.get("/healthz")
+def deployment_health():
+
+    return {"status": "ok"}
 
 
 # Application Health and Configuration
@@ -127,14 +147,9 @@ def analyze_fault(request: FaultReport):
 @app.websocket("/ws/live")
 async def live_websocket(websocket: WebSocket):
 
-    allowed_origins = {
-        "http://localhost:8000",
-        "http://127.0.0.1:8000"
-    }
-
     origin = websocket.headers.get("origin")
 
-    if origin not in allowed_origins:
+    if not is_allowed_origin(origin):
 
         await websocket.close(code=1008)
         return
